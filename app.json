@@ -3,13 +3,20 @@
     "name": "Pulse",
     "slug": "pulse",
     "platforms": [
-      "android"
+      "android",
+      "ios"
     ],
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "pulse",
     "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#0f1113",
@@ -87,6 +94,10 @@
             "gifEnabled": false,
             "webpEnabled": false,
             "usesCleartextTraffic": true
+          },
+          "ios": {
+            "enableSceneSupport": true,
+            "usePrecompiledModules": false
           }
         }
       ],
@@ -104,6 +115,7 @@
         }
       ],
       "expo-background-task",
+      "./plugins/withoutPushEntitlement.js",
       [
         "expo-notifications",
         {
@@ -119,7 +131,7 @@
           "microphonePermission": false
         }
       ],
-      ["expo-localization", { "supportedLocales": { "android": ["en", "de", "fr", "es", "pt-BR", "ru", "pl", "it"] } }]
+      ["expo-localization", { "supportedLocales": { "android": ["en", "de", "fr", "es", "pt-BR", "ru", "pl", "it"], "ios": ["en", "de", "fr", "es", "pt-BR", "ru", "pl", "it"] } }]
     ],
     "experiments": {
       "typedRoutes": true,

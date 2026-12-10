@@ -15,6 +15,12 @@ It sends short error reports (never health data) so failures get fixed; Settings
 
 </div>
 
+> [!NOTE]
+> **Unofficial fork.** This fork adds an iOS build that reads the Google Health API in place of Health Connect. It is not
+> made or supported by the author of [Pulse Mobile](https://github.com/adityaongit/pulse-mobile); report iOS problems here,
+> not upstream. No Google client id ships with it: to build it, create your own Google Cloud project and OAuth client
+> ([docs/ios.md](docs/ios.md)). Android is unchanged.
+
 ## Download
 
 <div align="center">
