@@ -14,6 +14,7 @@ vi.mock("@react-native-async-storage/async-storage", () => ({
 // connect.ts asks Android for the history permission; vitest can't load react-native itself.
 vi.mock("react-native", () => ({ Platform: { OS: "android" }, PermissionsAndroid: { check: vi.fn(async () => false) } }));
 vi.mock("react-native-health-connect", () => ({
+  initialize: vi.fn(async () => true),
   getChanges: vi.fn(async () => ({ nextChangesToken: "tok", upsertionChanges: [], deletionChanges: [], hasMore: false, changesTokenExpired: false })),
 }));
 vi.mock("@/health/connect", async (actual) => ({

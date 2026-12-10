@@ -3,6 +3,7 @@
 // Pulse (saveExercise), so it reaches Google Health and comes back through the import as any other workout.
 import {
   deleteRecordsByUuids,
+  getChanges,
   getGrantedPermissions,
   insertRecords,
   getSdkStatus,
@@ -16,51 +17,20 @@ import {
   type ReadHealthDataHistoryPermission,
   type ReadRecordsOptions,
   type RecordResult,
-  type RecordType,
 } from "react-native-health-connect";
 import { PermissionsAndroid, Platform } from "react-native";
 
-/** Record types Pulse reads, in the order the permission sheet lists them. */
-export const READ_TYPES = [
-  "SleepSession",
-  "HeartRate",
-  "RestingHeartRate",
-  "HeartRateVariabilityRmssd",
-  "RespiratoryRate",
-  "OxygenSaturation",
-  "SkinTemperature",
-  "Steps",
-  "Distance",
-  "ExerciseSession",
-  "TotalCaloriesBurned",
-  "ActiveCaloriesBurned",
-  "Vo2Max",
-  "Weight",
-  "BodyFat",
-  "LeanBodyMass",
-  // Extras the Fitbit app shows (floors, elevation, water, food, glucose, temperature) and the cycle log. Each is
-  // optional: a type the person doesn't grant is skipped by the sync and listed as "Not allowed" in Settings.
-  "FloorsClimbed",
-  "ElevationGained",
-  "Hydration",
-  "Nutrition",
-  "BloodGlucose",
-  "BloodPressure",
-  "BodyTemperature",
-  "MenstruationPeriod",
-  "MenstruationFlow",
-  "IntermenstrualBleeding",
-  "OvulationTest",
-] as const satisfies readonly RecordType[];
-export type ReadType = (typeof READ_TYPES)[number];
+import { READ_TYPES, type ReadType } from "./readTypes";
+import type { Availability, ChangesPage, HealthSource, PermissionState, Range, ReadOptions } from "./source";
+
+export { READ_TYPES, skippedTypes, skippedWarning, type ReadType } from "./readTypes";
+export type { Availability, PermissionState, Range, ReadOptions } from "./source";
 
 const readPermissions: Permission[] = READ_TYPES.map((recordType) => ({ accessType: "read", recordType }));
 /** Without it Health Connect only serves the 30 days before the grant; baselines want 180. */
 const historyPermission: ReadHealthDataHistoryPermission = { accessType: "read", recordType: "ReadHealthDataHistory" };
 /** Lets a closed Pulse read Health Connect (READ_HEALTH_DATA_IN_BACKGROUND), for the background sync task (src/background/task.ts); without it the task skips. */
 const backgroundPermission: BackgroundAccessPermission = { accessType: "read", recordType: "BackgroundAccessPermission" };
-
-export type Availability = "available" | "update_required" | "unavailable";
 
 export async function availability(): Promise<Availability> {
   const status = await getSdkStatus();
@@ -75,14 +45,6 @@ export function ensureInitialized(): Promise<boolean> {
   initialized ??= initialize();
   return initialized;
 }
-
-export type PermissionState = {
-  granted: ReadType[];
-  missing: ReadType[];
-  history: boolean;
-  /** Background reads allowed (the background sync task needs it). */
-  background: boolean;
-};
 
 /**
  * react-native-health-connect 4.1.3's getGrantedPermissions never reports READ_HEALTH_DATA_HISTORY back (its
@@ -173,8 +135,6 @@ export async function deleteExercise(id: string): Promise<void> {
   await deleteRecordsByUuids("ExerciseSession", [id], []);
 }
 
-export type Range = { start: Date; end: Date };
-
 /**
  * Health Connect's client checks each record as it reads it, and an app that wrote a malformed one (a workout segment
  * that ends before it starts) makes the whole read throw an IllegalArgumentException, which the library rejects with
@@ -183,16 +143,6 @@ export type Range = { start: Date; end: Date };
 const MALFORMED_RECORD = "ARGUMENT_VALIDATION_ERROR";
 
 const errorCode = (e: unknown) => (typeof e === "object" && e !== null && "code" in e ? (e as { code: unknown }).code : undefined);
-
-/** The sync warning for a type with records readAll left out: `skipped_records:<Type>`. */
-export const skippedWarning = (type: ReadType) => `skipped_records:${type}`;
-/** The types a sync's warnings say had records left out. */
-export const skippedTypes = (warnings: readonly string[]) => READ_TYPES.filter((t) => warnings.includes(skippedWarning(t)));
-
-export type ReadOptions = {
-  /** Told of each range left out because a record starting in it could not be read. */
-  onSkipped?: (range: Range) => void;
-};
 
 /** Every record of `type` in the range, following page tokens (Health Connect's default page size). Ascending by time. */
 async function readPages<T extends ReadType>(type: T, range: Range): Promise<RecordResult<T>[]> {
@@ -241,3 +191,26 @@ export async function readAll<T extends ReadType>(type: T, range: Range, opts: R
     return [...before, ...after];
   }
 }
+
+/** A token marking now in Health Connect's changes feed, for the next sync to read what was written after it. */
+export async function changesToken(types: ReadType[]): Promise<string | null> {
+  await ensureInitialized();
+  return (await getChanges({ recordTypes: types })).nextChangesToken ?? null;
+}
+
+/** One page of Health Connect's changes since `token`. */
+export async function changesPage(token: string): Promise<ChangesPage> {
+  await ensureInitialized();
+  const res = await getChanges({ changesToken: token });
+  return {
+    expired: !!res.changesTokenExpired,
+    upserted: res.upsertionChanges.map((c) => c.record as { time?: string; startTime?: string }),
+    deletedIds: res.deletionChanges.map((c) => c.recordId),
+    nextToken: res.nextChangesToken,
+    hasMore: res.hasMore,
+  };
+}
+
+// Compile-time check that this module meets the source contract (no value is read at load, so the tests' mocks hold).
+const _contract: typeof import("./connect") extends HealthSource ? true : never = true;
+void _contract;

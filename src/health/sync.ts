@@ -3,9 +3,9 @@
 // heart rate and steps are read one local day at a time and written as they come, so a 180-day first sync
 // never holds more than a day of samples.
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getChanges, type RecordResult } from "react-native-health-connect";
+import type { RecordResult } from "react-native-health-connect";
 import { readAhead } from "@/lib/ahead";
-import { READ_TYPES, ensureInitialized, permissionState, readAll, skippedWarning, type ReadOptions, type ReadType } from "@/health/connect";
+import { READ_TYPES, changesPage, changesToken, ensureInitialized, permissionState, readAll, skippedWarning, type ReadOptions, type ReadType } from "@/health/connect";
 import { deriveDayExtras, restingHrOn, type Interval } from "@/health/derive";
 import {
   createBloodPressureDiagnostics,
@@ -189,15 +189,15 @@ async function changesSince(token: string): Promise<{ earliest: number | null; d
   let deleted = false;
   const deletedIds: string[] = [];
   for (let page = 0; page < MAX_CHANGE_PAGES; page++) {
-    const res = await getChanges({ changesToken: tok });
-    if (res.changesTokenExpired) return "expired";
-    for (const c of res.upsertionChanges) {
-      const t = recordStart(c.record as { time?: string; startTime?: string });
+    const res = await changesPage(tok);
+    if (res.expired) return "expired";
+    for (const record of res.upserted) {
+      const t = recordStart(record);
       if (t !== null && (earliest === null || t < earliest)) earliest = t;
     }
-    if (res.deletionChanges.length) deleted = true;
-    for (const c of res.deletionChanges) deletedIds.push(c.recordId);
-    tok = res.nextChangesToken;
+    if (res.deletedIds.length) deleted = true;
+    deletedIds.push(...res.deletedIds);
+    tok = res.nextToken;
     if (!res.hasMore) return { earliest, deleted, deletedIds, token: tok };
   }
   return "expired";
@@ -309,7 +309,7 @@ export async function syncHealthConnect(store: Store, opts: SyncOptions): Promis
     // The next sync's token, taken before reading so records written during the read are reported again next time.
     await ensureInitialized();
     const nextToken = grantedTypes.length
-      ? (await getChanges({ recordTypes: grantedTypes as ReadType[] }).catch(() => null))?.nextChangesToken ?? null
+      ? await changesToken(grantedTypes as ReadType[]).catch(() => null)
       : null;
     const dayCount = daysBetween(fromDay, today) + 1;
     const windowStart = localMidnight(fromDay, tz);
