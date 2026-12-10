@@ -76,6 +76,8 @@ well inside the free tier's 5M spans; logs are a handful per sync, well inside i
 | `sync.failed` | `owner`, `kind` | A Health Connect sync threw |
 | `sync.type_skipped` | `type` | A record type could not be read this sync |
 | `sync.permission_lost` | `read` | Health Connect read permissions are gone at boot |
+| `google.read_refused` | `type`, `status` | iOS: the Google Health API refused a record type's read (400, 403 or 404); the type is left out of the sync |
+| `google.connect_failed` | `code` | iOS: connecting Google failed with a coded GoogleError (`network`, `no_scopes`, `state_mismatch`, ...) |
 | `pipeline.failed` | `owner`, `kind` | Scoring threw after a sync |
 | `maintenance.failed` | `kind` | Storage upkeep threw |
 | `import.mismatch.<metric>` | `days` | Health Connect has `<metric>` on 2 or more of the last days where Pulse stored nothing or a different value (the data check's comparison) |
