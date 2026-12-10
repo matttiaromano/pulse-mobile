@@ -173,7 +173,11 @@
     "sampleTitle": "Использовать демо-данные?",
     "sampleConfirmBody": "Pulse удалит то, что импортировал из Health Connect, и заполнит каждый экран 180 днями сгенерированных данных. Твой профиль сохранится на случай возврата.",
     "sampleFailed": "Не удалось создать демо-данные. Попробуй ещё раз.",
-    "run": "Запустить"
+    "run": "Запустить",
+    "googleHealth": "Google Health",
+    "manageGoogle": "Управлять доступом Google",
+    "notConnectedBodyIos": "Pulse читает ваши данные Fitbit из Google Health и хранит их на этом телефоне.",
+    "unavailableBodyIos": "В этой сборке Pulse не настроен вход через Google."
   },
   "bg": {
     "result": {

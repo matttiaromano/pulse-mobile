@@ -60,6 +60,7 @@ import { PlusKey } from "./PlusMenu";
 import { TonightPlan } from "./TonightPlan";
 import { push } from "@/ui/navigate";
 import { Press } from "@/ui/Press";
+import { FEATURES } from "@/lib/platform";
 
 const STRESS_TONE: Record<StressLevel, { chip: string; text: string }> = {
   low: { chip: "bg-stress-low/15", text: "text-stress-low-text" },
@@ -308,7 +309,7 @@ function ActivitiesCard({ vm, recorded, at, timeZone }: { vm: HomePageVM; record
         <EmptyState body={vm.isToday ? t("activities.emptyToday") : t("activities.emptyDay")} />
       )}
       {/* Start records one live on the phone; imported workouts arrive with the sync. */}
-      {vm.isToday && <StartActivityButton className="mt-3" />}
+      {vm.isToday && FEATURES.liveWorkout && <StartActivityButton className="mt-3" />}
     </SectionShell>
   );
 }

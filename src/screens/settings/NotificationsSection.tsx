@@ -17,6 +17,7 @@ import type { BedtimeReminder } from "@/background/smart";
 import { applyCheckIn } from "@/background/startup";
 import { backgroundSyncAvailable, isBackgroundSyncRegistered, runBackgroundTask, syncRegistration } from "@/background/task";
 import { askBackgroundPermission, permissionState } from "@/health/connect";
+import { FEATURES } from "@/lib/platform";
 import { clock, DAY, formatDay, timeOfDay } from "@/lib/format";
 import { displayPrefs } from "@/lib/units";
 import { localDay } from "@/lib/time";
@@ -313,7 +314,7 @@ export function NotificationsSection() {
   const timeZone = useApp((a) => a.profile?.timeZone) ?? deviceTimeZone();
   return (
     <>
-      <BackgroundCard s={s} timeZone={timeZone} />
+      {FEATURES.backgroundSync && <BackgroundCard s={s} timeZone={timeZone} />}
       <NotificationsCard s={s} timeZone={timeZone} />
     </>
   );

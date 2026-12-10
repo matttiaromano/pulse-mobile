@@ -77,6 +77,17 @@
     "readFood": "Food and water you log in Fitbit",
     "readBody": "Weight, body fat and VO2 max"
   },
+  "connectIos": {
+    "button": "Connect Google Health",
+    "unavailable": "This build of Pulse has no Google sign-in set up.",
+    "openFailed": "Couldn’t connect Google Health. Try again.",
+    "waitingTitle": "Waiting for Google",
+    "waitingBody": "Choose what Pulse can read on Google’s screen. You come back here when you’re done.",
+    "refusedTitle": "Allow Google Health",
+    "refusedBody": "Pulse needs at least heart rate and sleep. Allow every permission on Google’s screen.",
+    "intro": "Your Fitbit data from Google Health, kept on this phone. The first import reads the last 180 days and takes a few minutes.",
+    "introSample": "Your Fitbit data from Google Health, kept on this phone. The first import reads the last 180 days and takes a few minutes. Your sample data is cleared once you connect."
+  },
   "importing": {
     "stopped": "The import stopped",
     "titleSample": "Building your sample data",

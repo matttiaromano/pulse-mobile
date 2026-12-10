@@ -11,6 +11,7 @@ import { useSyncExternalStore } from "react";
 import { apkFor, isNewer, parseRelease, type Release } from "@/lib/release";
 import { report } from "@/lib/telemetry";
 import { APP_VERSION } from "@/queries/settings";
+import { FEATURES } from "@/lib/platform";
 
 /** GitHub's latest-release endpoint for Pulse's repository. */
 export const RELEASES_URL = "https://api.github.com/repos/adityaongit/pulse-mobile/releases/latest";
@@ -74,6 +75,8 @@ async function fetchLatest(): Promise<Release | null> {
 
 /** Checks at most once a day (or now, `force`: Check now), unless the person turned it off. Called as the app opens. */
 export async function checkForUpdate(force = false): Promise<void> {
+  // An APK only installs on Android; iOS builds come from Xcode or EAS (docs/ios.md).
+  if (!FEATURES.apkUpdates) return;
   // Check now asks again in earnest, so an update put off with Later shows.
   if (force) later = false;
   const enabled = (await AsyncStorage.getItem(CHECK_KEY).catch(() => null)) !== "off";

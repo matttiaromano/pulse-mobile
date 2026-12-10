@@ -77,6 +77,17 @@
     "readFood": "Cibo e acqua che registri in Fitbit",
     "readBody": "Peso, massa grassa e VO2 max"
   },
+  "connectIos": {
+    "button": "Collega Google Health",
+    "unavailable": "Questa build di Pulse non ha l’accesso Google configurato.",
+    "openFailed": "Impossibile collegare Google Health. Riprova.",
+    "waitingTitle": "In attesa di Google",
+    "waitingBody": "Scegli cosa può leggere Pulse nella schermata di Google. Quando hai finito torni qui.",
+    "refusedTitle": "Consenti Google Health",
+    "refusedBody": "Pulse ha bisogno almeno di frequenza cardiaca e sonno. Consenti tutti i permessi nella schermata di Google.",
+    "intro": "I tuoi dati Fitbit da Google Health, conservati su questo telefono. La prima importazione legge gli ultimi 180 giorni e richiede qualche minuto.",
+    "introSample": "I tuoi dati Fitbit da Google Health, conservati su questo telefono. La prima importazione legge gli ultimi 180 giorni e richiede qualche minuto. I dati di esempio vengono cancellati quando ti colleghi."
+  },
   "importing": {
     "stopped": "L’importazione si è fermata",
     "titleSample": "Creazione dei tuoi dati di esempio",

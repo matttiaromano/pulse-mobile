@@ -9,6 +9,7 @@ import { APP_VERSION } from "@/queries/settings";
 import { LinkList, MORE_COLUMN, type LinkListRow } from "@/ui/shells/LinkList";
 import { PageShell } from "@/ui/shells/PageShell";
 import { About } from "./About";
+import { FEATURES } from "@/lib/platform";
 
 /** The More tab's key; Home prefetches it with getMore. */
 export const MORE_KEY = ["more"] as const;
@@ -22,7 +23,7 @@ export function MoreScreen() {
         { icon: UserRound, label: t("row.profile"), href: "/settings?s=profile" },
         { icon: Plug, label: t("row.dataSource"), href: "/settings?s=source" },
         { icon: Palette, label: t("row.app"), href: "/settings?s=app" },
-        { icon: Bluetooth, label: t("row.liveHeartRate"), href: "/settings?s=live" },
+        ...(FEATURES.liveHeartRate ? [{ icon: Bluetooth, label: t("row.liveHeartRate"), href: "/settings?s=live" } as LinkListRow] : []),
         { icon: Target, label: t("row.goals"), href: "/settings?s=goals" },
         { icon: ListChecks, label: t("row.behaviours"), href: "/more/behaviours" },
         { icon: SlidersHorizontal, label: t("row.coachSettings"), href: "/coach/settings" },
@@ -33,7 +34,7 @@ export function MoreScreen() {
       [
         { icon: BotMessageSquare, label: t("row.coach"), href: "/coach" },
         { icon: Wind, label: t("row.breathe"), href: "/breathe" },
-        { icon: Activity, label: t("row.liveWorkout"), href: "/workout-live" },
+        ...(FEATURES.liveWorkout ? [{ icon: Activity, label: t("row.liveWorkout"), href: "/workout-live" } as LinkListRow] : []),
       ],
     ],
     [

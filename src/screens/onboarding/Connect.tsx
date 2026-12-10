@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, BackHandler, View } from "react-native";
 import { Activity, Footprints, HeartPulse, Moon, Utensils, Weight } from "lucide-react-native";
 import { openHealthConnectSettings } from "@/health/connect";
+import { IS_IOS } from "@/lib/platform";
 import { connectHealth, useApp } from "@/state/app";
 import { Card } from "@/ui/Card";
 import { Divided } from "@/ui/Divided";
@@ -42,7 +43,7 @@ export function ConnectFlow({ sample, onCancel }: { sample?: boolean; onCancel: 
     return () => sub.remove();
   }, [waiting, onCancel]);
 
-  const unavailable = availability === "unavailable" ? t("connect.unavailable") : availability === "update_required" ? t("connect.updateRequired") : null;
+  const unavailable = availability === "unavailable" ? (IS_IOS ? t("connectIos.unavailable") : t("connect.unavailable")) : availability === "update_required" ? t("connect.updateRequired") : null;
 
   const connect = async () => {
     if (availability === "update_required") return void openHealthConnectSettings();
@@ -56,7 +57,7 @@ export function ConnectFlow({ sample, onCancel }: { sample?: boolean; onCancel: 
     } catch (e) {
       // A coded sentence, never the native exception's text.
       if (__DEV__) console.warn("[connect]", e);
-      setError(t("connect.openFailed"));
+      setError(IS_IOS ? t("connectIos.openFailed") : t("connect.openFailed"));
       haptic.error();
     }
     setWaiting(false);
@@ -70,9 +71,9 @@ export function ConnectFlow({ sample, onCancel }: { sample?: boolean; onCancel: 
           <ActivityIndicator size="large" color={c["foreground-secondary"]} />
           <View className="items-center gap-2">
             <Text accessibilityRole="header" className="text-center text-[22px] font-semibold leading-7 tracking-[-0.01em]">
-              {t("connect.waitingTitle")}
+              {IS_IOS ? t("connectIos.waitingTitle") : t("connect.waitingTitle")}
             </Text>
-            <Text className="max-w-[300px] text-center text-[15px] leading-[22px] text-foreground-secondary">{t("connect.waitingBody")}</Text>
+            <Text className="max-w-[300px] text-center text-[15px] leading-[22px] text-foreground-secondary">{IS_IOS ? t("connectIos.waitingBody") : t("connect.waitingBody")}</Text>
           </View>
         </View>
       </Frame>
@@ -84,17 +85,17 @@ export function ConnectFlow({ sample, onCancel }: { sample?: boolean; onCancel: 
       <Frame
         footer={
           <>
-            <ConnectButton onPress={connect} />
+            <ConnectButton label={IS_IOS ? t("connectIos.button") : undefined} onPress={connect} />
             <TextButton label={t("connect.notNow")} onPress={onCancel} />
           </>
         }
       >
         <View className="items-center gap-2">
           <Text accessibilityRole="header" className="text-center text-[22px] font-semibold leading-7 tracking-[-0.01em]">
-            {t("connect.refusedTitle")}
+            {IS_IOS ? t("connectIos.refusedTitle") : t("connect.refusedTitle")}
           </Text>
           <Text className="max-w-[300px] text-center text-[15px] leading-[22px] text-foreground-secondary">
-            {t("connect.refusedBody")}
+            {IS_IOS ? t("connectIos.refusedBody") : t("connect.refusedBody")}
           </Text>
         </View>
       </Frame>
@@ -109,7 +110,7 @@ export function ConnectFlow({ sample, onCancel }: { sample?: boolean; onCancel: 
               {error ?? unavailable}
             </Text>
           )}
-          <ConnectButton label={availability === "update_required" ? t("connect.open") : undefined} onPress={connect} />
+          <ConnectButton label={IS_IOS ? t("connectIos.button") : availability === "update_required" ? t("connect.open") : undefined} onPress={connect} />
           <TextButton label={t("connect.notNow")} onPress={onCancel} />
         </>
       }
@@ -118,7 +119,7 @@ export function ConnectFlow({ sample, onCancel }: { sample?: boolean; onCancel: 
         {t("connect.title")}
       </Text>
       <Text className="mt-2 text-[15px] leading-[22px] text-foreground-secondary">
-        {sample ? t("connect.introSample") : t("connect.intro")}
+        {IS_IOS ? (sample ? t("connectIos.introSample") : t("connectIos.intro")) : sample ? t("connect.introSample") : t("connect.intro")}
       </Text>
       <Card className="mt-6 px-4 py-1">
         <Divided>

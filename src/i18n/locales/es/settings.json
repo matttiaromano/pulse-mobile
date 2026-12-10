@@ -172,7 +172,11 @@
     "sampleTitle": "¿Usar datos de ejemplo?",
     "sampleConfirmBody": "Pulse elimina lo que importó de Health Connect y llena cada pantalla con 180 días de datos generados. Tu perfil se conserva para cuando vuelvas.",
     "sampleFailed": "No se pudieron crear los datos de ejemplo. Inténtalo de nuevo.",
-    "run": "Ejecutar"
+    "run": "Ejecutar",
+    "googleHealth": "Google Health",
+    "manageGoogle": "Gestionar el acceso de Google",
+    "notConnectedBodyIos": "Pulse lee tus datos de Fitbit desde Google Health y los guarda en este teléfono.",
+    "unavailableBodyIos": "Esta versión de Pulse no tiene configurado el inicio de sesión de Google."
   },
   "bg": {
     "result": {

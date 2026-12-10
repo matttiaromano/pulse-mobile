@@ -14,6 +14,7 @@ import { i18n } from "@/i18n/config";
 import { LOW_PERCENT, OPEN_EVERY_MS, refreshAirBattery, useAirBattery, useAirLastCharged } from "@/health/airBattery";
 import { ago, clock, dayLabel, FORMATS } from "@/lib/format";
 import { localDay } from "@/lib/time";
+import { FEATURES, IS_IOS } from "@/lib/platform";
 import { appState, appStore, exploreSample, refresh, reimport, stepLabel, useApp } from "@/state/app";
 import { BandIcon } from "@/ui/brand";
 import { HealthConnectMark } from "@/ui/HealthConnectMark";
@@ -81,7 +82,8 @@ function usePermissions(enabled: boolean) {
 function DataTypes({ perms }: { perms: PermissionState }) {
   const { t } = useTranslation("settings");
   const missing = perms.missing.length + (perms.history ? 0 : 1);
-  const rows = [...READ_TYPES.map((ty) => ({ key: ty, label: typeLabel(ty), ok: perms.granted.includes(ty) })), { key: "history", label: t("source.pastData"), ok: perms.history }];
+  // Every type the source can read (on iOS, Google has no read for some: they are not listed).
+  const rows = [...READ_TYPES.filter((ty) => perms.granted.includes(ty) || perms.missing.includes(ty)).map((ty) => ({ key: ty, label: typeLabel(ty), ok: perms.granted.includes(ty) })), { key: "history", label: t("source.pastData"), ok: perms.history }];
   const summary = missing ? t("source.notAllowedCount", { count: missing }) : t("source.allAllowed");
   const [open, setOpen] = useState(missing > 0);
   const chevron = useAnimatedStyle(() => ({ transform: [{ rotate: withTiming(open ? "180deg" : "0deg", { duration: DURATION.base }) }] }), [open]);
@@ -196,18 +198,18 @@ export function DataSource({ now }: { now: number }) {
   const revoked = hc && !!perms.state && perms.state.granted.length === 0;
   const needsPermissions = hc && !!perms.state && !revoked && (perms.state.missing.length > 0 || !perms.state.history);
 
-  const label = sample ? t("source.sampleData") : hc ? t("source.healthConnect") : t("source.notConnected");
+  const label = sample ? t("source.sampleData") : hc ? (IS_IOS ? t("source.googleHealth") : t("source.healthConnect")) : t("source.notConnected");
   const syncedLine = last ? t("source.syncedAgo", { ago: ago(last, Math.max(now, last)) }) : t("source.notSyncedYet");
   const state: { line: string; tone?: string; body?: string } = sample
     ? { line: t("source.sampleLine"), body: t("source.sampleBody") }
     : !hc
-      ? { line: t("source.notConnected"), body: t("source.notConnectedBody") }
+      ? { line: t("source.notConnected"), body: IS_IOS ? t("source.notConnectedBodyIos") : t("source.notConnectedBody") }
       : revoked
         ? { line: t("source.revokedLine"), tone: "text-recovery-red-text", body: t("source.revokedBody") }
         : availability === "update_required"
           ? { line: syncedLine, tone: "text-warning-text", body: t("source.updateBody") }
           : availability === "unavailable"
-            ? { line: t("source.notAvailable"), tone: "text-warning-text", body: t("source.unavailableBody") }
+            ? { line: t("source.notAvailable"), tone: "text-warning-text", body: IS_IOS ? t("source.unavailableBodyIos") : t("source.unavailableBody") }
             : { line: syncing ? t("source.syncing") : syncedLine };
 
   const allow = async () => {
@@ -231,7 +233,7 @@ export function DataSource({ now }: { now: number }) {
     <SectionShell variant="card" title={t("sectionTitle.dataSource")}>
       <View className="min-h-11 flex-row items-center gap-3">
         <View accessibilityElementsHidden className="size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-fill-faint">
-          {sample ? <BandIcon size={24} color={c.foreground} /> : <HealthConnectMark size={26} />}
+          {sample || IS_IOS ? <BandIcon size={24} color={c.foreground} /> : <HealthConnectMark size={26} />}
         </View>
         <View className="min-w-0 flex-1">
           <Text className="text-[15px] font-semibold leading-[22px]">{label}</Text>
@@ -270,7 +272,7 @@ export function DataSource({ now }: { now: number }) {
           <>
             {revoked ? <Button onPress={() => void allow()}>{t("source.allowAccess")}</Button> : <SyncNowButton syncing={syncing} />}
             <View className="mt-2">
-              <ActionRow label={t("source.openHealthConnect")} onPress={() => void openHealthConnectSettings()} />
+              <ActionRow label={IS_IOS ? t("source.manageGoogle") : t("source.openHealthConnect")} onPress={() => void openHealthConnectSettings()} />
               <ActionRow label={t("source.reimport")} disabled={syncing} onPress={() => setConfirm("reimport")} />
               <ActionRow label={t("source.useSample")} disabled={syncing} onPress={() => setConfirm("sample")} />
             </View>
@@ -281,7 +283,7 @@ export function DataSource({ now }: { now: number }) {
           </Button>
         )}
       </View>
-      <AirBattery now={now} />
+      {FEATURES.airBattery && <AirBattery now={now} />}
       {/* The data check is a diagnostic: development builds only. */}
       {hc && __DEV__ && (
         <View className={cn(ROW, ROW_RULE)}>
