@@ -1,6 +1,6 @@
 // End to end on iOS: the Health Connect sync (sync.ts) over the Google source (connect.ios.ts), with the pulse web app's
 // Google fixtures in place of the network. Checks the rows Pulse stores, and that later syncs re-read recent days.
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SCOPES } from "./oauth";
 import sleepJson from "./__fixtures__/sleep.json";
 import exerciseJson from "./__fixtures__/exercise.json";
@@ -68,7 +68,10 @@ describe("the sync over Google on iOS", () => {
   beforeEach(() => {
     storage.clear();
     list.mockClear();
+    // The source stamps its token with the clock, so the clock has to agree with the sync's `now`.
+    vi.useFakeTimers({ toFake: ["Date"], now: NOW });
   });
+  afterEach(() => void vi.useRealTimers());
 
   it("imports nights, nightly readings, heart rate, steps, workouts and calories", async () => {
     const store = new MemoryStore();

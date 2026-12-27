@@ -174,7 +174,11 @@
     "sampleTitle": "Örnek veriler kullanılsın mı?",
     "sampleConfirmBody": "Pulse, Health Connect'ten içe aktardıklarını kaldırır ve her ekranı 180 günlük oluşturulmuş verilerle doldurur. Profiliniz, geri döndüğünüzde kullanmak üzere saklanır.",
     "sampleFailed": "Örnek veriler oluşturulamadı. Tekrar deneyin.",
-    "run": "Çalıştır"
+    "run": "Çalıştır",
+    "googleHealth": "Google Health",
+    "manageGoogle": "Google erişimini yönet",
+    "notConnectedBodyIos": "Pulse, Fitbit verilerinizi Google Health'ten okur ve bu telefonda tutar.",
+    "unavailableBodyIos": "Pulse'un bu sürümünde Google ile oturum açma ayarlanmamış."
   },
   "bg": {
     "result": {

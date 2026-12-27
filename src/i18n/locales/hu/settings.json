@@ -174,7 +174,11 @@
     "sampleTitle": "Mintaadatokat használsz?",
     "sampleConfirmBody": "A Pulse eltávolítja, amit a Health Connectből importált, és minden képernyőt 180 napnyi generált adattal tölt fel. A profilodat megtartja arra az esetre, ha visszaváltasz.",
     "sampleFailed": "Nem sikerült létrehozni a mintaadatokat. Próbáld újra.",
-    "run": "Futtatás"
+    "run": "Futtatás",
+    "googleHealth": "Google Health",
+    "manageGoogle": "Google-hozzáférés kezelése",
+    "notConnectedBodyIos": "A Pulse a Google Healthből olvassa a Fitbit adataidat, és ezen a telefonon tárolja őket.",
+    "unavailableBodyIos": "A Pulse ezen verziójában nincs beállítva a Google-bejelentkezés."
   },
   "bg": {
     "result": {

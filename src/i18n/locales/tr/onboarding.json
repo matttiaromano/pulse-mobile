@@ -77,6 +77,17 @@
     "readFood": "Fitbit'e kaydettiğin yiyecekler ve su",
     "readBody": "Kilo, vücut yağı ve VO2 max"
   },
+  "connectIos": {
+    "button": "Google Health'i bağla",
+    "unavailable": "Pulse'un bu sürümünde Google ile oturum açma ayarlanmamış.",
+    "openFailed": "Google Health bağlanamadı. Tekrar dene.",
+    "waitingTitle": "Google bekleniyor",
+    "waitingBody": "Google ekranında Pulse'un okuyabileceği verileri seç. İşlemin bitince buraya geri dönersin.",
+    "refusedTitle": "Google Health erişimine izin ver",
+    "refusedBody": "Pulse en azından kalp atış hızı ve uyku verilerine ihtiyaç duyar. Google ekranında tüm izinleri ver.",
+    "intro": "Fitbit verilerin Google Health'ten alınır ve bu telefonda tutulur. İlk aktarım son 180 günü okur ve birkaç dakika sürer.",
+    "introSample": "Fitbit verilerin Google Health'ten alınır ve bu telefonda tutulur. İlk aktarım son 180 günü okur ve birkaç dakika sürer. Bağlantı kurduğunda örnek verilerin silinir."
+  },
   "importing": {
     "stopped": "Veri aktarımı durdu",
     "titleSample": "Örnek verilerin oluşturuluyor",

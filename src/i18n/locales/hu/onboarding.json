@@ -77,6 +77,17 @@
     "readFood": "A Fitbit-ben rögzített étel és víz",
     "readBody": "Testsúly, testzsír és VO2 max"
   },
+  "connectIos": {
+    "button": "Google Health csatlakoztatása",
+    "unavailable": "A Pulse ezen verziójában nincs beállítva a Google-bejelentkezés.",
+    "openFailed": "Nem sikerült csatlakoztatni a Google Health-et. Próbáld újra.",
+    "waitingTitle": "Várakozás a Google-ra",
+    "waitingBody": "A Google képernyőjén válaszd ki, mit olvashat a Pulse. Ha kész vagy, visszakerülsz ide.",
+    "refusedTitle": "Google Health engedélyezése",
+    "refusedBody": "A Pulse-nak legalább a pulzusra és az alvásra szüksége van. Engedélyezz minden jogosultságot a Google képernyőjén.",
+    "intro": "A Fitbit adataid a Google Health-ből, ezen a telefonon tárolva. Az első importálás az elmúlt 180 napot olvassa be, és néhány percig tart.",
+    "introSample": "A Fitbit adataid a Google Health-ből, ezen a telefonon tárolva. Az első importálás az elmúlt 180 napot olvassa be, és néhány percig tart. A mintaadataid törlődnek, amint csatlakozol."
+  },
   "importing": {
     "stopped": "Az importálás leállt",
     "titleSample": "A mintaadataid készítése",
