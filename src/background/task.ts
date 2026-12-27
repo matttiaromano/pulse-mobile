@@ -12,6 +12,7 @@ import * as BackgroundTask from "expo-background-task";
 import * as TaskManager from "expo-task-manager";
 import { refreshAirBattery } from "@/health/airBattery";
 import { permissionState } from "@/health/connect";
+import { FEATURES } from "@/lib/platform";
 import { notifyAfterRun, readSource } from "./alerts";
 import { taskSkipReason } from "./decide";
 import { appendLog } from "./log";
@@ -78,8 +79,9 @@ export async function backgroundSyncAvailable(): Promise<boolean> {
   return status === BackgroundTask.BackgroundTaskStatus.Available;
 }
 
-/** Registers or unregisters the task to match `enabled`. Never throws. */
+/** Registers or unregisters the task to match `enabled`, never on iOS (`FEATURES.backgroundSync`). Never throws. */
 export async function syncRegistration(enabled: boolean): Promise<void> {
+  if (!FEATURES.backgroundSync) enabled = false;
   try {
     const registered = await isBackgroundSyncRegistered();
     if (enabled && !registered) await BackgroundTask.registerTaskAsync(TASK_NAME, { minimumInterval: MIN_INTERVAL_MIN });

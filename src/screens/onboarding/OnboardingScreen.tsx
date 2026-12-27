@@ -22,6 +22,7 @@ import { ConnectButton, TextButton } from "./buttons";
 import { HeartbeatMark } from "./HeartbeatMark";
 import { syncErrorText } from "@/screens/settings/syncError";
 import { ProfileForm, SaveButton } from "./ProfileForm";
+import { FEATURES } from "@/lib/platform";
 import { cn } from "@/ui/cn";
 import { BAR_CORNERS } from "@/ui/radius";
 
@@ -168,7 +169,7 @@ function Importing({ sample }: { sample: boolean }) {
           {sample ? t("importing.bodySample") : t("importing.body")}
         </Text>
       </View>
-      {!sample && !error && <BackgroundOffer />}
+      {!sample && !error && FEATURES.backgroundSync && <BackgroundOffer />}
     </Frame>
   );
 }

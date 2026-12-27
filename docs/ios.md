@@ -37,7 +37,7 @@ flowchart LR
 | Saving workouts back | the Health Connect write | Google Health API write (`pulse/src/server/sources/google/write.ts`) |
 | Widgets | `pulse-widgets` is an Android App Widget | WidgetKit in Swift |
 | Update by APK | Android only | none: install from Xcode or EAS |
-| Background sync | Health Connect's background permission and WorkManager | `expo-background-task` with the Google source |
+| Background sync | Health Connect's background permission and WorkManager | none: tried with `expo-background-task`, iOS never ran it; Pulse syncs when opened and the task is never registered |
 
 These entries are hidden on iOS through `FEATURES` in `src/lib/platform.ts`.
 
