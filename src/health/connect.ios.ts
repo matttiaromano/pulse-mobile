@@ -130,9 +130,9 @@ export function readAll<T extends ReadType>(type: T, range: Range, opts: ReadOpt
   return reader.readAll(type, range, opts);
 }
 
-export async function hasRecords(type: ReadType, range: Range): Promise<boolean> {
-  return (await readAll(type, range)).length > 0;
-}
+export const isReadRefused = (e: unknown) => e instanceof GoogleError && e.status === 403;
+
+export const isQuotaExceeded = (e: unknown) => e instanceof GoogleError && e.status === 429;
 
 // Google has no change feed. The token is the time it was taken; reading it back reports "a write at that time", so
 // the sync re-reads from its usual RESYNC_DAYS before the last sync, never skips as unchanged, and never sees deletions

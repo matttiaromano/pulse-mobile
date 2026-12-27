@@ -6,7 +6,7 @@
       "android",
       "ios"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "pulse",
@@ -102,6 +102,7 @@
         }
       ],
       "./plugins/withHighRefreshRate.js",
+      "./plugins/withSplashThemes.js",
       "./plugins/withAppShortcuts.js",
       "./plugins/withWidgets.js",
       "./plugins/withSentryUpload.js",
@@ -131,7 +132,7 @@
           "microphonePermission": false
         }
       ],
-      ["expo-localization", { "supportedLocales": { "android": ["en", "de", "fr", "es", "pt-BR", "ru", "pl", "it"], "ios": ["en", "de", "fr", "es", "pt-BR", "ru", "pl", "it"] } }]
+      ["expo-localization", { "supportedLocales": { "android": ["en", "de", "fr", "es", "pt-BR", "ru", "pl", "it", "tr", "hu"], "ios": ["en", "de", "fr", "es", "pt-BR", "ru", "pl", "it", "tr", "hu"] } }]
     ],
     "experiments": {
       "typedRoutes": true,
