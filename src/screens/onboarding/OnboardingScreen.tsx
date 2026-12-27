@@ -22,7 +22,7 @@ import { ConnectButton, TextButton } from "./buttons";
 import { HeartbeatMark } from "./HeartbeatMark";
 import { syncErrorText } from "@/screens/settings/syncError";
 import { ProfileForm, SaveButton } from "./ProfileForm";
-import { FEATURES } from "@/lib/platform";
+import { FEATURES, IS_IOS } from "@/lib/platform";
 import { cn } from "@/ui/cn";
 import { BAR_CORNERS } from "@/ui/radius";
 
@@ -108,7 +108,7 @@ function Welcome({ onConnect }: { onConnect: () => void }) {
           <Text accessibilityRole="header" className="text-center text-[24px] font-bold leading-[30px] tracking-[-0.02em]">
             {t("welcome.title")}
           </Text>
-          <Text className="max-w-[300px] text-center text-[15px] leading-[22px] text-foreground-secondary">{t("welcome.subtitle")}</Text>
+          <Text className="max-w-[300px] text-center text-[15px] leading-[22px] text-foreground-secondary">{IS_IOS ? t("connectIos.welcomeSubtitle") : t("welcome.subtitle")}</Text>
         </View>
       </View>
     </Frame>
@@ -157,7 +157,7 @@ function Importing({ sample }: { sample: boolean }) {
             <ConnectButton label={t("actions.tryAgain", { ns: "common" })} onPress={() => void refresh()} />
           </>
         ) : (
-          <ProgressFooter progress={progress} fallback={sample ? t("progress.buildingSample") : t("progress.importing")} />
+          <ProgressFooter progress={progress} fallback={sample ? t("progress.buildingSample") : IS_IOS ? t("connectIos.importing") : t("progress.importing")} />
         )
       }
     >
@@ -166,7 +166,7 @@ function Importing({ sample }: { sample: boolean }) {
           {error ? t("importing.stopped") : sample ? t("importing.titleSample") : t("importing.title")}
         </Text>
         <Text className="max-w-[300px] text-center text-[15px] leading-[22px] text-foreground-secondary">
-          {sample ? t("importing.bodySample") : t("importing.body")}
+          {sample ? t("importing.bodySample") : IS_IOS ? t("connectIos.importingBody") : t("importing.body")}
         </Text>
       </View>
       {!sample && !error && FEATURES.backgroundSync && <BackgroundOffer />}

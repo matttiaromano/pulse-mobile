@@ -86,7 +86,10 @@
     "refusedTitle": "Google Health erişimine izin ver",
     "refusedBody": "Pulse en azından kalp atış hızı ve uyku verilerine ihtiyaç duyar. Google ekranında tüm izinleri ver.",
     "intro": "Fitbit verilerin Google Health'ten alınır ve bu telefonda tutulur. İlk aktarım son 180 günü okur ve birkaç dakika sürer.",
-    "introSample": "Fitbit verilerin Google Health'ten alınır ve bu telefonda tutulur. İlk aktarım son 180 günü okur ve birkaç dakika sürer. Bağlantı kurduğunda örnek verilerin silinir."
+    "introSample": "Fitbit verilerin Google Health'ten alınır ve bu telefonda tutulur. İlk aktarım son 180 günü okur ve birkaç dakika sürer. Bağlantı kurduğunda örnek verilerin silinir.",
+    "welcomeSubtitle": "Google Health verilerinden uyku, Recovery ve Strain; hepsi bu telefonda hesaplanır.",
+    "importing": "Google Health'ten aktarılıyor",
+    "importingBody": "Google Health'ten en fazla 180 günlük veri bu telefonda puanlanır. İlk aktarım birkaç dakika sürer."
   },
   "importing": {
     "stopped": "Veri aktarımı durdu",

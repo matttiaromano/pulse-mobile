@@ -86,7 +86,10 @@
     "refusedTitle": "Google Health engedélyezése",
     "refusedBody": "A Pulse-nak legalább a pulzusra és az alvásra szüksége van. Engedélyezz minden jogosultságot a Google képernyőjén.",
     "intro": "A Fitbit adataid a Google Health-ből, ezen a telefonon tárolva. Az első importálás az elmúlt 180 napot olvassa be, és néhány percig tart.",
-    "introSample": "A Fitbit adataid a Google Health-ből, ezen a telefonon tárolva. Az első importálás az elmúlt 180 napot olvassa be, és néhány percig tart. A mintaadataid törlődnek, amint csatlakozol."
+    "introSample": "A Fitbit adataid a Google Health-ből, ezen a telefonon tárolva. Az első importálás az elmúlt 180 napot olvassa be, és néhány percig tart. A mintaadataid törlődnek, amint csatlakozol.",
+    "welcomeSubtitle": "Alvás, Recovery és Strain a Google Health-ből, ezen a telefonon kiszámolva.",
+    "importing": "Importálás a Google Health-ből",
+    "importingBody": "Legfeljebb 180 nap a Google Health-ből, ezen a telefonon pontozva. Az első importálás néhány percig tart."
   },
   "importing": {
     "stopped": "Az importálás leállt",

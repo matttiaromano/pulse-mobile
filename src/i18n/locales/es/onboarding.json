@@ -86,7 +86,10 @@
     "refusedTitle": "Permitir Google Health",
     "refusedBody": "Pulse necesita al menos la frecuencia cardiaca y el sueño. Permite todos los permisos en la pantalla de Google.",
     "intro": "Tus datos de Fitbit desde Google Health, guardados en este teléfono. La primera importación lee los últimos 180 días y tarda unos minutos.",
-    "introSample": "Tus datos de Fitbit desde Google Health, guardados en este teléfono. La primera importación lee los últimos 180 días y tarda unos minutos. Tus datos de ejemplo se borran al conectar."
+    "introSample": "Tus datos de Fitbit desde Google Health, guardados en este teléfono. La primera importación lee los últimos 180 días y tarda unos minutos. Tus datos de ejemplo se borran al conectar.",
+    "welcomeSubtitle": "Sleep, Recovery y Strain desde Google Health, calculados en este teléfono.",
+    "importing": "Importando desde Google Health",
+    "importingBody": "Hasta 180 días desde Google Health, puntuados en este teléfono. La primera importación tarda unos minutos."
   },
   "importing": {
     "stopped": "La importación se detuvo",

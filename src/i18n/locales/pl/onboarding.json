@@ -86,7 +86,10 @@
     "refusedTitle": "Zezwól na Google Health",
     "refusedBody": "Pulse potrzebuje co najmniej tętna i snu. Zezwól na wszystkie uprawnienia na ekranie Google.",
     "intro": "Twoje dane Fitbit z Google Health, przechowywane na tym telefonie. Pierwszy import odczytuje ostatnie 180 dni i trwa kilka minut.",
-    "introSample": "Twoje dane Fitbit z Google Health, przechowywane na tym telefonie. Pierwszy import odczytuje ostatnie 180 dni i trwa kilka minut. Dane przykładowe zostaną usunięte po połączeniu."
+    "introSample": "Twoje dane Fitbit z Google Health, przechowywane na tym telefonie. Pierwszy import odczytuje ostatnie 180 dni i trwa kilka minut. Dane przykładowe zostaną usunięte po połączeniu.",
+    "welcomeSubtitle": "Sen, Recovery i Strain z Google Health, obliczane na tym telefonie.",
+    "importing": "Import z Google Health",
+    "importingBody": "Do 180 dni z Google Health, ocenianych na tym telefonie. Pierwszy import trwa kilka minut."
   },
   "importing": {
     "stopped": "Import został zatrzymany",

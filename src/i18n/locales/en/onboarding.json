@@ -86,7 +86,10 @@
     "refusedTitle": "Allow Google Health",
     "refusedBody": "Pulse needs at least heart rate and sleep. Allow every permission on Google’s screen.",
     "intro": "Your Fitbit data from Google Health, kept on this phone. The first import reads the last 180 days and takes a few minutes.",
-    "introSample": "Your Fitbit data from Google Health, kept on this phone. The first import reads the last 180 days and takes a few minutes. Your sample data is cleared once you connect."
+    "introSample": "Your Fitbit data from Google Health, kept on this phone. The first import reads the last 180 days and takes a few minutes. Your sample data is cleared once you connect.",
+    "welcomeSubtitle": "Sleep, Recovery and Strain from Google Health, worked out on this phone.",
+    "importing": "Importing from Google Health",
+    "importingBody": "Up to 180 days from Google Health, scored on this phone. The first import takes a few minutes."
   },
   "importing": {
     "stopped": "The import stopped",
