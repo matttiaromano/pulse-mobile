@@ -49,7 +49,9 @@
     "bpGuideline": "Categorias de pressão arterial",
     "bpAha": "Americana (2017)",
     "bpEsh": "Europeia (2023)",
-    "latestVersion": "Versão mais recente"
+    "latestVersion": "Versão mais recente",
+    "showJournal": "Mostrar o diário",
+    "showJournalHint": "Desligado, oculta a aba Diário, o cartão dele na Início e o botão de check-in. Seus registros ficam."
   },
   "form": {
     "optional": "Opcional"
@@ -148,6 +150,7 @@
     "lastCharged": "Última carga",
     "chargingNow": "Carregando agora",
     "notSeenCharging": "Ainda não vista",
+    "chargedBetween": "{{from}} – {{to}}",
     "updateBody": "Atualize o Health Connect pela Play Store.",
     "notAvailable": "Indisponível",
     "unavailableBody": "O Health Connect não está disponível neste celular.",
@@ -328,6 +331,14 @@
     "goLiveIntro": "Batimento a batimento da sua pulseira, por Bluetooth.",
     "yourBand": "Sua pulseira",
     "viewingNote": "Só para visualização: os scores usam o Health Connect. Gasta bateria da pulseira e bloqueia outros apps."
+  },
+  "liveIos": {
+    "access": "Acesso ao Bluetooth",
+    "permBlocked": "Bloqueado nos Ajustes do iPhone",
+    "allow": "Permitir Bluetooth",
+    "blockedBody": "Permita em Ajustes do iPhone › Apps › Pulse.",
+    "controlCenter": "Ative o Bluetooth na Central de Controle e volte aqui.",
+    "viewingNote": "Só para visualizar: as pontuações usam o Google Health. Gasta a bateria da pulseira e bloqueia outros apps."
   },
   "report": {
     "title": "Relatar um problema",

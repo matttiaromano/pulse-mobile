@@ -22,6 +22,14 @@ export const DEVICE_KEY = "pulse.ble.device";
 export const AUTO_CONNECT_KEY = "pulse.ble.autoConnect";
 /** "1" once the person stopped live heart rate: no automatic connect, across restarts, until they go live again. */
 export const STOPPED_KEY = "pulse.ble.stopped";
+/** iOS: "1" once Pulse asked for Bluetooth. iOS asks when the manager is created, so until then none is (see boot). */
+export const IOS_ASKED_KEY = "pulse.ble.iosAsked";
+
+const IOS = Platform.OS === "ios";
+/** iOS: how long to wait for the person to answer the Bluetooth dialog; a later answer arrives through onRadio. */
+const IOS_ANSWER_MS = 60_000;
+/** iOS: services to look for on devices the phone is already connected to (heart rate, battery, device information). */
+const IOS_CONNECTED_SERVICES = ["180d", "180f", "180a"].map((u) => `0000${u}-0000-1000-8000-00805f9b34fb`);
 
 /** A scan the person starts runs this long. */
 const SCAN_MS = 15_000;
@@ -101,7 +109,7 @@ function describe(e: unknown, device: string): string {
   if (isBleError(e)) {
     // ATT / GATT status 5 and 15: insufficient authentication / encryption, the band wants to be paired first.
     const auth = [5, 15].includes(e.attErrorCode ?? -1) || [5, 15, 137].includes(e.androidErrorCode ?? -1);
-    if (auth) return i18n.t("errors:ble.askedToPair", { device });
+    if (auth) return i18n.t(IOS ? "errors:ble.acceptPairing" : "errors:ble.askedToPair", { device });
     switch (e.errorCode) {
       case BleErrorCode.OperationTimedOut:
       case BleErrorCode.DeviceConnectionFailed:
@@ -111,12 +119,12 @@ function describe(e: unknown, device: string): string {
         return i18n.t("errors:ble.disconnected", { device });
       case BleErrorCode.CharacteristicNotifyChangeFailed:
       case BleErrorCode.DescriptorWriteFailed:
-        return i18n.t("errors:ble.refusedStream", { device });
+        return i18n.t(IOS ? "errors:ble.acceptPairing" : "errors:ble.refusedStream", { device });
       case BleErrorCode.ServiceNotFound:
       case BleErrorCode.CharacteristicNotFound:
         return i18n.t("errors:ble.notSharing", { device });
       case BleErrorCode.BluetoothUnauthorized:
-        return i18n.t("errors:ble.needsNearby");
+        return i18n.t(IOS ? "errors:ble.needsBluetooth" : "errors:ble.needsNearby");
       case BleErrorCode.BluetoothPoweredOff:
         return i18n.t("errors:ble.btOff");
       case BleErrorCode.ScanStartFailed:
@@ -298,11 +306,8 @@ class LiveHeartRate {
       // Stopped last time: stay off when the app opens again (no search, no "Connecting…") until Go live.
       this.userStopped = stopped === "1";
       this.permission = await this.checkPermission();
-      this.manager = this.createManager();
-      if (this.manager) {
-        this.manager.onStateChange((s) => this.onRadio(s), false);
-        await this.readRadio();
-      }
+      // On iOS creating the manager shows the Bluetooth dialog: not before the person first goes live.
+      if (!IOS || (await AsyncStorage.getItem(IOS_ASKED_KEY).catch(() => null)) === "1") await this.startManager();
     } catch (e) {
       this.error = describe(e, i18n.t("errors:ble.theBand"));
     } finally {
@@ -312,8 +317,15 @@ class LiveHeartRate {
     }
   }
 
+  private async startManager() {
+    this.manager = this.createManager();
+    if (!this.manager) return;
+    this.manager.onStateChange((s) => this.onRadio(s), false);
+    await this.readRadio();
+  }
+
   private createManager(): BleManager | null {
-    if (Platform.OS !== "android") {
+    if (Platform.OS !== "android" && !IOS) {
       this.radio = "unavailable";
       return null;
     }
@@ -339,12 +351,16 @@ class LiveHeartRate {
   private setRadio(s: State) {
     this.radio =
       s === State.PoweredOn ? "on" : s === State.PoweredOff ? "off" : s === State.Resetting ? "turning" : s === State.Unsupported ? "unsupported" : "unknown";
+    // iOS has no separate permission check: a refusal is the radio's state, and any other settled state means allowed.
+    if (IOS && s === State.Unauthorized) this.permission = "blocked";
+    else if (IOS && (s === State.PoweredOn || s === State.PoweredOff)) this.permission = "granted";
   }
 
   private onRadio(s: State) {
     const was = this.radio;
+    const allowed = this.permission;
     this.setRadio(s);
-    if (this.radio === was) return;
+    if (this.radio === was && this.permission === allowed) return;
     if (this.radio !== "on") {
       // The radio went away: the link is gone with it. Keep what was wanted; it resumes when the radio is back.
       if (this.link === "scanning") this.endScan("cancel");
@@ -370,6 +386,10 @@ class LiveHeartRate {
   }
 
   private async checkPermission(): Promise<BlePermission> {
+    if (IOS) {
+      if (this.manager) await this.readRadio();
+      return this.permission === "unknown" ? "needed" : this.permission;
+    }
     if (Platform.OS !== "android") return "unknown";
     try {
       const ok = await Promise.all(this.permissions().map((p) => PermissionsAndroid.check(p)));
@@ -391,6 +411,7 @@ class LiveHeartRate {
   };
 
   private async askPermission(): Promise<BlePermission> {
+    if (IOS) return this.askIos();
     if (Platform.OS !== "android") return this.permission;
     if (this.permission === "blocked") {
       // Re-check first: the person may have allowed it in Android settings since.
@@ -415,6 +436,39 @@ class LiveHeartRate {
     }
     if (this.permission === "granted") {
       this.error = null;
+      await this.readRadio();
+    }
+    this.emit();
+    return this.permission;
+  }
+
+  /** iOS: starts the manager, which shows the Bluetooth dialog, and waits for the answer. After a refusal, opens Settings. */
+  private async askIos(): Promise<BlePermission> {
+    if (this.permission === "blocked") {
+      this.permission = await this.checkPermission();
+      if (this.permission === "blocked") await this.openSettings();
+      this.emit();
+      return this.permission;
+    }
+    if (!this.manager) {
+      await AsyncStorage.setItem(IOS_ASKED_KEY, "1").catch(() => {});
+      await this.startManager();
+    }
+    const m = this.manager;
+    if (m && this.permission !== "granted") {
+      await new Promise<void>((resolve) => {
+        const end = () => {
+          clearTimeout(timer);
+          sub.remove();
+          resolve();
+        };
+        const timer = setTimeout(end, IOS_ANSWER_MS);
+        const sub = m.onStateChange((s) => {
+          if (s !== State.Unknown && s !== State.Resetting) end();
+        }, false);
+        // Answered between startManager and here.
+        void m.state().then((s) => s !== State.Unknown && s !== State.Resetting && end(), () => {});
+      });
       await this.readRadio();
     }
     this.emit();
@@ -456,7 +510,8 @@ class LiveHeartRate {
 
   /** Permission, then the radio: true when a scan or connection can start now. Prompts for whichever is missing. */
   private async prepare(): Promise<boolean> {
-    if (!this.manager) {
+    // On iOS there is no manager until the permission is asked for (boot).
+    if (!this.manager && !IOS) {
       this.emit();
       return false;
     }
@@ -485,7 +540,8 @@ class LiveHeartRate {
     this.error = null;
     // A Fitbit Air paired with this phone keeps its link to Google Health and may not advertise at all, so a scan alone
     // can miss it: list it up front, as just seen, so a tap connects to it directly.
-    const paired = bondedDevices().filter((b) => /fitbit/i.test(b.name ?? ""));
+    const paired = (IOS ? await this.connectedToPhone() : bondedDevices()).filter((b) => looksLikeFitbit(b.name));
+    if (IOS && (this.link as Link) !== "idle") return;
     for (const b of paired) {
       this.found.set(b.id, { id: b.id, name: b.name, rssi: null, likely: true, paired: true });
       this.seenAt.set(b.id, Date.now());
@@ -508,6 +564,15 @@ class LiveHeartRate {
       },
     );
   };
+
+  /** iOS lists no paired devices, only those connected right now (by Google Health, say) that offer a given service. */
+  private async connectedToPhone(): Promise<BleDevice[]> {
+    try {
+      return ((await this.manager?.connectedDevices(IOS_CONNECTED_SERVICES)) ?? []).map((d) => ({ id: d.id, name: d.name ?? d.localName }));
+    } catch {
+      return [];
+    }
+  }
 
   stopScan = () => {
     this.pendingScanAt = null;

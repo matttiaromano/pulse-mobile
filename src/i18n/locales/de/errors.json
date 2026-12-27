@@ -133,6 +133,14 @@
     "cantFind": "{{device}} wurde nicht gefunden. Prüfe, ob „Herzfrequenz teilen“ in Google Health an ist.",
     "signalStrong": "Stark",
     "signalGood": "Gut",
-    "signalWeak": "Schwach"
+    "signalWeak": "Schwach",
+    "acceptPairing": "{{device}} möchte gekoppelt werden. Nimm die Anfrage an und verbinde dann erneut.",
+    "needsBluetooth": "Pulse braucht Zugriff auf Bluetooth."
+  },
+  "backup": {
+    "exportFailed": "Die Sicherung ließ sich nicht erstellen. Versuch es noch einmal.",
+    "readFailed": "Die Datei ließ sich nicht lesen.",
+    "notBackup": "Diese Datei ist keine Pulse-Sicherung.",
+    "restoreFailed": "Die Wiederherstellung brach ab. Versuch es mit derselben Datei noch einmal."
   }
 }

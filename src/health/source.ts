@@ -32,7 +32,7 @@ export type ReadOptions = {
  */
 export type ChangesPage = {
   expired: boolean;
-  upserted: { time?: string; startTime?: string }[];
+  upserted: { time?: string; startTime?: string; metadata?: { id?: string } }[];
   deletedIds: string[];
   nextToken: string;
   hasMore: boolean;
@@ -49,8 +49,11 @@ export type HealthSource = {
   exerciseWriteAllowed(ask: boolean): Promise<boolean>;
   saveExercise(w: { clientRecordId: string; start: number; end: number; exerciseType: number; title: string }): Promise<string | null>;
   deleteExercise(id: string): Promise<void>;
-  hasRecords(type: ReadType, range: Range): Promise<boolean>;
   readAll<T extends ReadType>(type: T, range: Range, opts?: ReadOptions): Promise<RecordResult<T>[]>;
+  /** A read refused for want of permission. */
+  isReadRefused(e: unknown): boolean;
+  /** A read stopped by the source's rate limit; a later sync reads. */
+  isQuotaExceeded(e: unknown): boolean;
   /** A token marking now in the change feed, for the next sync; null when the source gives none. */
   changesToken(types: ReadType[]): Promise<string | null>;
   changesPage(token: string): Promise<ChangesPage>;

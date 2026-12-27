@@ -49,7 +49,9 @@
     "bpGuideline": "Blutdruck-Kategorien",
     "bpAha": "Amerikanisch (2017)",
     "bpEsh": "Europäisch (2023)",
-    "latestVersion": "Neueste Version"
+    "latestVersion": "Neueste Version",
+    "showJournal": "Journal anzeigen",
+    "showJournalHint": "Aus blendet den Journal-Tab, seine Karte auf Home und den Check-in-Knopf aus. Deine Einträge bleiben."
   },
   "form": {
     "optional": "Optional"
@@ -147,6 +149,7 @@
     "lastCharged": "Zuletzt geladen",
     "chargingNow": "Lädt gerade",
     "notSeenCharging": "Noch nicht gesehen",
+    "chargedBetween": "{{from}} – {{to}}",
     "updateBody": "Aktualisiere Health Connect im Play Store.",
     "notAvailable": "Nicht verfügbar",
     "unavailableBody": "Health Connect ist auf diesem Handy nicht verfügbar.",
@@ -327,6 +330,14 @@
     "goLiveIntro": "Schlag für Schlag von deinem Band, per Bluetooth.",
     "yourBand": "Dein Band",
     "viewingNote": "Nur zum Ansehen: Scores nutzen Health Connect. Kostet Akku des Bands und blockiert andere Apps."
+  },
+  "liveIos": {
+    "access": "Bluetooth-Zugriff",
+    "permBlocked": "In den iPhone-Einstellungen blockiert",
+    "allow": "Bluetooth erlauben",
+    "blockedBody": "Erlaube es in den iPhone-Einstellungen › Apps › Pulse.",
+    "controlCenter": "Schalte Bluetooth im Kontrollzentrum ein und komm dann zurück.",
+    "viewingNote": "Nur zur Ansicht: Die Werte nutzen Google Health. Verbraucht den Akku des Bands und blockiert andere Apps."
   },
   "report": {
     "title": "Problem melden",

@@ -134,6 +134,14 @@
     "cantFind": "Impossibile trovare {{device}}. Controlla che Condividi frequenza cardiaca sia attivo in Google Health.",
     "signalStrong": "Forte",
     "signalGood": "Buono",
-    "signalWeak": "Debole"
+    "signalWeak": "Debole",
+    "acceptPairing": "{{device}} ha chiesto l’abbinamento. Accetta la richiesta, poi collega di nuovo.",
+    "needsBluetooth": "Pulse ha bisogno dell’accesso al Bluetooth."
+  },
+  "backup": {
+    "exportFailed": "Impossibile creare il backup. Riprova.",
+    "readFailed": "Impossibile leggere il file.",
+    "notBackup": "Questo file non è un backup di Pulse.",
+    "restoreFailed": "Il ripristino si è interrotto. Riprova con lo stesso file."
   }
 }

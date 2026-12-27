@@ -4,6 +4,7 @@
 // 44 px tall, smaller than the app's sheet buttons: this screen asks, it does not push.
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, View } from "react-native";
+import { IS_IOS } from "@/lib/platform";
 import { haptic } from "@/ui/haptics";
 import { Press } from "@/ui/Press";
 import { Text } from "@/ui/Text";
@@ -27,7 +28,7 @@ export function ConnectButton({ label, pending, onPress }: { label?: string; pen
       className="h-11 flex-row items-center justify-center gap-2.5 self-center rounded-full border border-border bg-background pl-4 pr-5 dark:border-input dark:bg-input/30"
     >
       {pending ? <ActivityIndicator size="small" color={c.foreground} /> : <HealthConnectMark size={20} />}
-      <Text className="text-[14px] font-semibold leading-5 text-foreground">{label ?? t("connect.button")}</Text>
+      <Text className="text-[14px] font-semibold leading-5 text-foreground">{label ?? (IS_IOS ? t("connectIos.button") : t("connect.button"))}</Text>
     </Press>
   );
 }

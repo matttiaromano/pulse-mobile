@@ -130,14 +130,16 @@ export function readAll<T extends ReadType>(type: T, range: Range, opts: ReadOpt
   return reader.readAll(type, range, opts);
 }
 
-export async function hasRecords(type: ReadType, range: Range): Promise<boolean> {
-  return (await readAll(type, range)).length > 0;
-}
+export const isReadRefused = (e: unknown) => e instanceof GoogleError && e.status === 403;
 
-// Google has no change feed. The token is the time it was taken; reading it back reports "a write at that time", so
-// the sync re-reads from its usual RESYNC_DAYS before the last sync, never skips as unchanged, and never sees deletions
-// beyond the window it re-reads (nights and logs in it are replaced, as on Android).
+export const isQuotaExceeded = (e: unknown) => e instanceof GoogleError && e.status === 429;
+
+// Google has no change feed. The token is the time it was taken; reading it back reports "a write RESYNC_DAYS before that
+// time", so the sync widens its window back to there and picks up what Fitbit uploaded late, never skips as unchanged,
+// and never sees deletions beyond the window it re-reads (nights and logs in it are replaced, as on Android).
 const TOKEN_PREFIX = "google:";
+/** Each sync re-reads this many days before the last one. */
+const RESYNC_DAYS = 3;
 
 export async function changesToken(_types: ReadType[]): Promise<string | null> {
   return `${TOKEN_PREFIX}${new Date().toISOString()}`;
@@ -147,7 +149,8 @@ export async function changesPage(token: string): Promise<ChangesPage> {
   const at = token.startsWith(TOKEN_PREFIX) ? token.slice(TOKEN_PREFIX.length) : null;
   // A token from another source (a restored backup) is expired: the whole window is read again.
   if (!at || !Number.isFinite(Date.parse(at))) return { expired: true, upserted: [], deletedIds: [], nextToken: token, hasMore: false };
-  return { expired: false, upserted: [{ time: at }], deletedIds: [], nextToken: await changesToken([]) as string, hasMore: false };
+  const from = new Date(Date.parse(at) - RESYNC_DAYS * 86_400_000).toISOString();
+  return { expired: false, upserted: [{ time: from }], deletedIds: [], nextToken: await changesToken([]) as string, hasMore: false };
 }
 
 // Compile-time check that this module meets the source contract.

@@ -135,6 +135,14 @@
     "cantFind": "Не удалось найти {{device}}. Проверь, что Share heart rate включён в Google Health.",
     "signalStrong": "Сильный",
     "signalGood": "Хороший",
-    "signalWeak": "Слабый"
+    "signalWeak": "Слабый",
+    "acceptPairing": "{{device}} запрашивает сопряжение. Примите запрос и подключитесь снова.",
+    "needsBluetooth": "Pulse нужен доступ к Bluetooth."
+  },
+  "backup": {
+    "exportFailed": "Не удалось создать резервную копию. Попробуй ещё раз.",
+    "readFailed": "Не удалось прочитать файл.",
+    "notBackup": "Это не резервная копия Pulse.",
+    "restoreFailed": "Восстановление прервалось. Попробуй ещё раз с тем же файлом."
   }
 }
