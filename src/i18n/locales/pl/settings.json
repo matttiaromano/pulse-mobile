@@ -333,6 +333,14 @@
     "yourBand": "Twoja opaska",
     "viewingNote": "Tylko do podglądu: wyniki korzystają z Health Connect. Zużywa baterię opaski i blokuje inne aplikacje."
   },
+  "liveIos": {
+    "access": "Dostęp do Bluetooth",
+    "permBlocked": "Zablokowane w Ustawieniach iPhone’a",
+    "allow": "Zezwól na Bluetooth",
+    "blockedBody": "Zezwól w Ustawieniach iPhone’a › Aplikacje › Pulse.",
+    "controlCenter": "Włącz Bluetooth w centrum sterowania, a potem wróć tutaj.",
+    "viewingNote": "Tylko do podglądu: wyniki korzystają z Google Health. Zużywa baterię opaski i blokuje inne aplikacje."
+  },
   "report": {
     "title": "Zgłoś problem",
     "description": "Wysyła to, co napiszesz, ekran, model telefonu i wersję Pulse. Nigdy danych o zdrowiu.",

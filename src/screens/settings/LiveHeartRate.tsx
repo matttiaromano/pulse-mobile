@@ -13,6 +13,7 @@ import { useLocalSearchParams } from "expo-router";
 import { Bluetooth, BluetoothOff, ChevronRight, ExternalLink, Info, Watch, type LucideIcon } from "lucide-react-native";
 import { i18n } from "@/i18n/config";
 import { signalWord } from "@/health/bleHr";
+import { IS_IOS } from "@/lib/platform";
 import { MISSING } from "@/lib/format";
 import { showsLive, useLiveBle, useLiveBleControl, type FoundDevice, type LiveControl, type LiveData } from "@/state/liveBle";
 import { Button } from "@/ui/Button";
@@ -150,21 +151,21 @@ function PermissionsCard({ live }: { live: LiveControl }) {
   const { t } = useTranslation("settings");
   const [btHint, setBtHint] = useState<string | null>(null);
   const noRadio = live.radio === "unsupported" || live.radio === "unavailable";
-  const permission = live.permission === "granted" ? t("live.permAllowed") : live.permission === "blocked" ? t("live.permBlocked") : t("live.permNotYet");
+  const permission = live.permission === "granted" ? t("live.permAllowed") : live.permission === "blocked" ? (IS_IOS ? t("liveIos.permBlocked") : t("live.permBlocked")) : t("live.permNotYet");
   const radio = live.radio === "on" ? t("live.radioOn") : live.radio === "off" ? t("live.radioOff") : live.radio === "turning" ? t("live.radioTurning") : noRadio ? t("live.radioNotAvailable") : t("live.radioUnknown");
   return (
     <SectionShell variant="card" title={t("live.permissions")}>
       <View>
-        <Row label={t("live.nearby")} value={permission} tone={live.permission === "granted" ? undefined : "text-warning-text"} />
+        <Row label={IS_IOS ? t("liveIos.access") : t("live.nearby")} value={permission} tone={live.permission === "granted" ? undefined : "text-warning-text"} />
         <Row rule label={t("live.bluetooth")} value={radio} tone={live.radio === "on" ? undefined : "text-warning-text"} />
       </View>
       {live.permission !== "granted" && (
         <Button className="mt-4" onPress={() => void live.requestPermission()}>
-          {live.permission === "blocked" ? t("live.openAndroidSettings") : t("live.allowNearby")}
+          {live.permission === "blocked" ? (IS_IOS ? t("live.openSettings") : t("live.openAndroidSettings")) : IS_IOS ? t("liveIos.allow") : t("live.allowNearby")}
         </Button>
       )}
       {live.permission === "granted" && live.radio === "off" && (
-        <Button className="mt-4" onPress={() => void live.turnOnBluetooth().then((ok) => setBtHint(ok ? null : t("live.quickSettings")))}>
+        <Button className="mt-4" onPress={() => void live.turnOnBluetooth().then((ok) => setBtHint(ok ? null : IS_IOS ? t("liveIos.controlCenter") : t("live.quickSettings")))}>
           {t("live.turnOnBluetooth")}
         </Button>
       )}
@@ -186,11 +187,11 @@ function Steps() {
   const [missing, setMissing] = useState(false);
   return (
     <View className="gap-4">
-      {/* Straight to where the setting lives. */}
-      <Button variant="secondary" onPress={() => setMissing(!openApp(GOOGLE_HEALTH))} accessibilityLabel={t("live.openGoogleHealth")}>
+      {/* Straight to where the setting lives. iOS opens another app only by a link it publishes; Google Health has none we know. */}
+      {!IS_IOS && <Button variant="secondary" onPress={() => setMissing(!openApp(GOOGLE_HEALTH))} accessibilityLabel={t("live.openGoogleHealth")}>
         <Icon icon={ExternalLink} size={16} tone="secondary-foreground" strokeWidth={2.25} />
         <Text className="text-[13px] font-bold uppercase tracking-[0.1em] text-secondary-foreground">{t("live.openGoogleHealth")}</Text>
-      </Button>
+      </Button>}
       {missing && <Text className={WARN}>{t("live.googleHealthFailed")}</Text>}
       {STEPS.map((s, i) => (
         <View key={s.title} accessible accessibilityLabel={t("live.stepLabel", { n: i + 1, title: t(s.title), body: t(s.body) })} className="flex-row gap-3">
@@ -275,8 +276,8 @@ function BandState() {
     return (
       <Panel
         icon={<Icon icon={Bluetooth} size={20} tone="warning-text" strokeWidth={2} />}
-        title={t("live.allowNearbyTitle")}
-        body={live.permission === "blocked" ? t("live.nearbyBlockedBody") : t("live.nearbyBody")}
+        title={IS_IOS ? t("liveIos.allow") : t("live.allowNearbyTitle")}
+        body={live.permission === "blocked" ? (IS_IOS ? t("liveIos.blockedBody") : t("live.nearbyBlockedBody")) : t("live.nearbyBody")}
       />
     );
   if (showsLive(live))
@@ -339,9 +340,9 @@ function BandAction({ live }: { live: LiveControl }) {
   let action: ReactNode = null;
   if (live.status === "off") {
     if (live.radio !== "unsupported" && live.radio !== "unavailable")
-      action = <Button onPress={() => void live.turnOnBluetooth().then((ok) => setBtHint(ok ? null : t("live.quickSettingsBack")))}>{t("live.turnOnBluetooth")}</Button>;
+      action = <Button onPress={() => void live.turnOnBluetooth().then((ok) => setBtHint(ok ? null : IS_IOS ? t("liveIos.controlCenter") : t("live.quickSettingsBack")))}>{t("live.turnOnBluetooth")}</Button>;
   } else if (live.status === "unauthorized")
-    action = <Button onPress={() => void live.requestPermission()}>{live.permission === "blocked" ? t("live.openSettings") : t("live.allowNearby")}</Button>;
+    action = <Button onPress={() => void live.requestPermission()}>{live.permission === "blocked" ? t("live.openSettings") : IS_IOS ? t("liveIos.allow") : t("live.allowNearby")}</Button>;
   else if (live.status === "live" || live.status === "connecting" || live.status === "lost")
     action = (
       <Button variant="secondary" onPress={() => void live.disconnect()}>
@@ -395,7 +396,7 @@ function GoLiveCard({ live, scanOnArrival }: { live: LiveControl; scanOnArrival:
         <BandAction live={live} />
       </View>
       <View className="mt-6">
-        <Note icon={Info}>{t("live.viewingNote")}</Note>
+        <Note icon={Info}>{IS_IOS ? t("liveIos.viewingNote") : t("live.viewingNote")}</Note>
       </View>
     </SectionShell>
   );

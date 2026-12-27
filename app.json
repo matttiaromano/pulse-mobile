@@ -110,6 +110,7 @@
       [
         "react-native-ble-plx",
         {
+          "bluetoothAlwaysPermission": "Pulse uses Bluetooth to show your band's live heart rate.",
           "isBackgroundEnabled": false,
           "modes": [],
           "neverForLocation": true

@@ -331,6 +331,14 @@
     "yourBand": "Bilekliğiniz",
     "viewingNote": "Yalnızca görüntüleme içindir: puanlar Health Connect'i kullanır. Bilekliğin pilini kullanır ve diğer uygulamaları engeller."
   },
+  "liveIos": {
+    "access": "Bluetooth erişimi",
+    "permBlocked": "iPhone Ayarları'nda engellendi",
+    "allow": "Bluetooth'a izin ver",
+    "blockedBody": "iPhone Ayarları › Uygulamalar › Pulse bölümünden izin verin.",
+    "controlCenter": "Bluetooth'u Denetim Merkezi'nden açın, sonra buraya dönün.",
+    "viewingNote": "Yalnızca görüntüleme içindir: puanlar Google Health verilerini kullanır. Bilekliğin pilini kullanır ve diğer uygulamaları engeller."
+  },
   "report": {
     "title": "Sorun bildir",
     "description": "Yazdıklarınızı, ekranı, telefon modelini ve Pulse sürümünü gönderir. Sağlık verileriniz asla gönderilmez.",

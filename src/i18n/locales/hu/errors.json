@@ -133,7 +133,9 @@
     "cantFind": "Nem található: {{device}}. Ellenőrizd, hogy a Pulzus megosztása be van-e kapcsolva a Google Health-ben.",
     "signalStrong": "Erős",
     "signalGood": "Jó",
-    "signalWeak": "Gyenge"
+    "signalWeak": "Gyenge",
+    "acceptPairing": "{{device}} párosítást kért. Fogadd el a kérést, majd csatlakozz újra.",
+    "needsBluetooth": "A Pulse-nak Bluetooth-hozzáférésre van szüksége."
   },
   "backup": {
     "exportFailed": "Nem sikerült elkészíteni a mentést. Próbáld újra.",

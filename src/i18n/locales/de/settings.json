@@ -331,6 +331,14 @@
     "yourBand": "Dein Band",
     "viewingNote": "Nur zum Ansehen: Scores nutzen Health Connect. Kostet Akku des Bands und blockiert andere Apps."
   },
+  "liveIos": {
+    "access": "Bluetooth-Zugriff",
+    "permBlocked": "In den iPhone-Einstellungen blockiert",
+    "allow": "Bluetooth erlauben",
+    "blockedBody": "Erlaube es in den iPhone-Einstellungen › Apps › Pulse.",
+    "controlCenter": "Schalte Bluetooth im Kontrollzentrum ein und komm dann zurück.",
+    "viewingNote": "Nur zur Ansicht: Die Werte nutzen Google Health. Verbraucht den Akku des Bands und blockiert andere Apps."
+  },
   "report": {
     "title": "Problem melden",
     "description": "Sendet deinen Text, den Bildschirm, das Handymodell und die Pulse-Version. Nie deine Gesundheitsdaten.",

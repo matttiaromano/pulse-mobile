@@ -134,7 +134,9 @@
     "cantFind": "Impossible de trouver {{device}}. Vérifie que Partager la fréquence cardiaque est activé dans Google Health.",
     "signalStrong": "Fort",
     "signalGood": "Bon",
-    "signalWeak": "Faible"
+    "signalWeak": "Faible",
+    "acceptPairing": "{{device}} a demandé un jumelage. Accepte la demande, puis reconnecte-toi.",
+    "needsBluetooth": "Pulse a besoin de l’accès au Bluetooth."
   },
   "backup": {
     "exportFailed": "Impossible de créer la sauvegarde. Réessaie.",

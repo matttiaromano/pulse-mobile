@@ -32,7 +32,7 @@ flowchart LR
 
 | Feature | Why | Later |
 |---|---|---|
-| Live workouts, live heart rate | Android Bluetooth modules (`pulse-workouts`, `pulse-bt`) | standard BLE heart rate on CoreBluetooth |
+| Live workouts | Android module (`pulse-workouts`) | the recorder in Swift |
 | Fitbit Air battery | `pulse-air` ships Android-only native libraries | port to CoreBluetooth, if Golden Gate has iOS bindings |
 | Saving workouts back | the Health Connect write | Google Health API write (`pulse/src/server/sources/google/write.ts`) |
 | Widgets | `pulse-widgets` is an Android App Widget | WidgetKit in Swift |

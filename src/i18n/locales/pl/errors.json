@@ -135,7 +135,9 @@
     "cantFind": "Nie znaleziono {{device}}. Sprawdź, czy Share heart rate jest włączone w Google Health.",
     "signalStrong": "Mocny",
     "signalGood": "Dobry",
-    "signalWeak": "Słaby"
+    "signalWeak": "Słaby",
+    "acceptPairing": "{{device}} prosi o parowanie. Zaakceptuj prośbę, a potem połącz ponownie.",
+    "needsBluetooth": "Pulse potrzebuje dostępu do Bluetooth."
   },
   "backup": {
     "exportFailed": "Nie udało się utworzyć kopii. Spróbuj ponownie.",

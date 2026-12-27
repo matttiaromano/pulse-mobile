@@ -332,6 +332,14 @@
     "yourBand": "Sua pulseira",
     "viewingNote": "Só para visualização: os scores usam o Health Connect. Gasta bateria da pulseira e bloqueia outros apps."
   },
+  "liveIos": {
+    "access": "Acesso ao Bluetooth",
+    "permBlocked": "Bloqueado nos Ajustes do iPhone",
+    "allow": "Permitir Bluetooth",
+    "blockedBody": "Permita em Ajustes do iPhone › Apps › Pulse.",
+    "controlCenter": "Ative o Bluetooth na Central de Controle e volte aqui.",
+    "viewingNote": "Só para visualizar: as pontuações usam o Google Health. Gasta a bateria da pulseira e bloqueia outros apps."
+  },
   "report": {
     "title": "Relatar um problema",
     "description": "Envia o que você escrever, a tela, o modelo do celular e a versão do Pulse. Nunca seus dados de saúde.",

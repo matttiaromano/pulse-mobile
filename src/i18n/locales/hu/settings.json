@@ -331,6 +331,14 @@
     "yourBand": "A pántod",
     "viewingNote": "Csak megtekintésre: a pontszámok a Health Connectet használják. Meríti a pánt akkumulátorát, és blokkolja a többi alkalmazást."
   },
+  "liveIos": {
+    "access": "Bluetooth-hozzáférés",
+    "permBlocked": "Letiltva az iPhone beállításaiban",
+    "allow": "Bluetooth engedélyezése",
+    "blockedBody": "Engedélyezd itt: iPhone Beállítások › Appok › Pulse.",
+    "controlCenter": "Kapcsold be a Bluetooth-t a Vezérlőközpontban, majd gyere vissza.",
+    "viewingNote": "Csak megtekintésre: a pontszámok a Google Health adatait használják. Fogyasztja a pánt akkumulátorát, és más appokat blokkol."
+  },
   "report": {
     "title": "Probléma jelentése",
     "description": "Elküldi, amit írsz, a képernyőt, a telefon típusát és a Pulse verzióját. Soha nem az egészségügyi adataidat.",

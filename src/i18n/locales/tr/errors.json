@@ -133,7 +133,9 @@
     "cantFind": "{{device}} bulunamadı. Google Health'te Kalp atış hızını paylaş ayarının açık olduğundan emin ol.",
     "signalStrong": "Güçlü",
     "signalGood": "İyi",
-    "signalWeak": "Zayıf"
+    "signalWeak": "Zayıf",
+    "acceptPairing": "{{device}} eşleşmek istedi. İsteği kabul edin, sonra yeniden bağlanın.",
+    "needsBluetooth": "Pulse'un Bluetooth erişimine ihtiyacı var."
   },
   "backup": {
     "exportFailed": "Yedek oluşturulamadı. Tekrar dene.",

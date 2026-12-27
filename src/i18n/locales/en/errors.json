@@ -133,7 +133,9 @@
     "cantFind": "Couldn’t find {{device}}. Check Share heart rate is on in Google Health.",
     "signalStrong": "Strong",
     "signalGood": "Good",
-    "signalWeak": "Weak"
+    "signalWeak": "Weak",
+    "acceptPairing": "{{device}} asked to pair. Accept the pairing request, then connect again.",
+    "needsBluetooth": "Pulse needs Bluetooth access."
   },
   "backup": {
     "exportFailed": "Could not make the backup. Try again.",

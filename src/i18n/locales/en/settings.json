@@ -331,6 +331,14 @@
     "yourBand": "Your band",
     "viewingNote": "For viewing only: scores use Health Connect. Uses the band’s battery and blocks other apps."
   },
+  "liveIos": {
+    "access": "Bluetooth access",
+    "permBlocked": "Blocked in iPhone Settings",
+    "allow": "Allow Bluetooth",
+    "blockedBody": "Allow it in iPhone Settings › Apps › Pulse.",
+    "controlCenter": "Turn Bluetooth on in Control Center, then come back.",
+    "viewingNote": "For viewing only: scores use Google Health. Uses the band’s battery and blocks other apps."
+  },
   "report": {
     "title": "Report a problem",
     "description": "Sends what you write, the screen, the phone model and Pulse’s version. Never your health data.",
